@@ -1,18 +1,17 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PAW & CO. | Contact</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
     <script src="js/script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Header -->
     <header>
         <div class="logo">
             <h1>PAW & CO.</h1>
@@ -26,179 +25,280 @@
                 <li><a href="shop.html">Shop</a></li>
                 <li><a href="gallery.html">Gallery</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><a href="panier.html" class="cart-link">Panier (<span id="cart-count">0</span>)</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- Main Content -->
     <main>
 
-        <!-- Contact Introduction -->
-        <section class="best-sellers">
+        <!-- Introduction -->
+        <section class="best-sellers" id="contact-introduction">
             <div class="section-heading">
                 <p class="section-subtitle">GET IN TOUCH</p>
                 <h2>Contact Us</h2>
-                <p>
-                    Have a question about our products?
-                    We are here to help you!
-                </p>
+                <p>Have a question about our products? We are here to help you!</p>
+                <p><a href="#formContact">Go to the contact form</a></p>
             </div>
         </section>
 
         <!-- Contact Form -->
         <section id="contact-section">
+
             <div class="contact-card">
+
                 <div class="contact-heading">
                     <p>WE ARE HERE FOR YOU</p>
                     <h2>Let's Talk About Your Pet</h2>
                     <p>Tell us what your lovely pet needs!</p>
                 </div>
 
-                <form id="formContact" novalidate>
+                <form id="formContact" action="#" method="post" novalidate>
 
-                    <!-- Name -->
+                    <!-- Last Name and First Name -->
                     <div class="contact-row">
+
                         <div class="contact-field">
                             <label for="nom">Last Name</label>
-                            <input type="text" id="nom" placeholder="Enter your last name" required>
+                            <input type="text"
+                                   id="nom"
+                                   name="nom"
+                                   placeholder="Enter your last name"
+                                   required>
                             <span id="erreurNom"></span>
                         </div>
 
                         <div class="contact-field">
                             <label for="prenom">First Name</label>
-                            <input type="text" id="prenom" placeholder="Enter your first name" required>
+                            <input type="text"
+                                   id="prenom"
+                                   name="prenom"
+                                   placeholder="Enter your first name"
+                                   required>
                             <span id="erreurPrenom"></span>
                         </div>
+
                     </div>
 
                     <!-- Email and Phone -->
                     <div class="contact-row">
+
                         <div class="contact-field">
                             <label for="email">Email Address</label>
-                            <input type="email" id="email" placeholder="Enter your email" required>
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   placeholder="Enter your email"
+                                   required>
                             <span id="erreurEmail"></span>
                         </div>
 
                         <div class="contact-field">
                             <label for="telephone">Phone Number</label>
-                            <input type="tel" id="telephone" placeholder="Enter your phone number (8 digits)" required>
+                            <input type="tel"
+                                   id="telephone"
+                                   name="telephone"
+                                   placeholder="Enter your phone number (8 digits)"
+                                   maxlength="8"
+                                   required>
                             <span id="erreurTelephone"></span>
                         </div>
+
                     </div>
 
-                    <!-- Date of Birth -->
+                    <!-- Date -->
                     <div class="contact-field">
                         <label for="date">Date of Birth</label>
-                        <input type="date" id="date" required>
+                        <input type="date"
+                               id="date"
+                               name="date"
+                               required>
                         <span id="erreurDate"></span>
                     </div>
 
                     <!-- Gender -->
                     <div class="contact-field">
-                        <label>Gender</label>
+
+                        <p>Gender</p>
+
                         <div class="choice-group">
-                            <label>
-                                <input type="radio" name="genre" value="Male">
+
+                            <label for="genre-male">
+                                <input type="radio"
+                                       id="genre-male"
+                                       name="genre"
+                                       value="Male">
                                 Male
                             </label>
-                            <label>
-                                <input type="radio" name="genre" value="Female">
+
+                            <label for="genre-female">
+                                <input type="radio"
+                                       id="genre-female"
+                                       name="genre"
+                                       value="Female">
                                 Female
                             </label>
+
                         </div>
+
                         <span id="erreurGenre"></span>
+
                     </div>
 
                     <!-- Interests -->
                     <div class="contact-field">
-                        <label>Interests</label>
+
+                        <p>Interests</p>
+
                         <div class="choice-group">
-                            <label>
-                                <input type="checkbox" name="interets" value="Pet Food">
+
+                            <label for="interet-food">
+                                <input type="checkbox"
+                                       id="interet-food"
+                                       name="interets"
+                                       value="Pet Food">
                                 Pet Food
                             </label>
-                            <label>
-                                <input type="checkbox" name="interets" value="Pet Toys">
+
+                            <label for="interet-toys">
+                                <input type="checkbox"
+                                       id="interet-toys"
+                                       name="interets"
+                                       value="Pet Toys">
                                 Pet Toys
                             </label>
-                            <label>
-                                <input type="checkbox" name="interets" value="Accessories">
+
+                            <label for="interet-accessories">
+                                <input type="checkbox"
+                                       id="interet-accessories"
+                                       name="interets"
+                                       value="Accessories">
                                 Accessories
                             </label>
+
                         </div>
+
                         <span id="erreurInterets"></span>
+
                     </div>
 
                     <!-- Type of Pet -->
                     <div class="contact-field">
+
                         <label for="pet">Type of Pet</label>
-                        <select id="pet">
-                            <option value="Cat">Cat</option>
+
+                        <select id="pet" name="pet">
+                            <option value="Cat" selected>Cat</option>
                             <option value="Dog">Dog</option>
                         </select>
+
                     </div>
 
                     <!-- Message -->
                     <div class="contact-field">
+
                         <label for="message">Your Message</label>
-                        <textarea id="message" rows="5" placeholder="Write your message here (10 to 300 characters)..." required></textarea>
+
+                        <textarea id="message"
+                                  name="message"
+                                  rows="5"
+                                  placeholder="Write your message here (10 to 300 characters)..."
+                                  minlength="10"
+                                  maxlength="300"
+                                  required></textarea>
+
                         <span id="erreurMessage"></span>
+
                     </div>
 
                     <!-- Buttons -->
                     <div class="contact-buttons">
+
                         <button type="submit">Send Message</button>
+
                         <button type="reset">Clear Form</button>
+
                     </div>
 
                 </form>
 
                 <p id="form-message"></p>
+
             </div>
+
         </section>
 
         <!-- Results Table -->
         <section id="results-section">
+
             <div class="section-heading">
                 <p class="section-subtitle">YOUR INFORMATION</p>
                 <h2>Submitted Information</h2>
+                <p>Validated contact requests will appear in this table.</p>
             </div>
 
             <div class="table-container">
+
                 <table id="tableResultats">
+
+                    <caption>Contact requests received</caption>
+
                     <thead>
                         <tr>
-                            <th>Last Name</th>
-                            <th>First Name</th>
-                            <th>Email</th>
-                            <th>Phone</th>
-                            <th>Birth Date</th>
-                            <th>Gender</th>
-                            <th>Interests</th>
-                            <th>Pet</th>
-                            <th>Message</th>
-                            <th>Action</th>
+                            <th scope="col">Last Name</th>
+                            <th scope="col">First Name</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Phone</th>
+                            <th scope="col">Birth Date</th>
+                            <th scope="col">Gender</th>
+                            <th scope="col">Interests</th>
+                            <th scope="col">Pet</th>
+                            <th scope="col">Message</th>
+                            <th scope="col">Action</th>
                         </tr>
                     </thead>
+
                     <tbody id="corpsTableau">
                     </tbody>
+
                 </table>
+
             </div>
+
+        </section>
+
+        <!-- Contact Details -->
+        <section class="best-sellers" id="contact-details">
+
+            <div class="section-heading">
+                <p class="section-subtitle">PAW & CO.</p>
+                <h2>Our Contact Details</h2>
+            </div>
+
+            <p>
+                Email:
+                <a href="mailto:contact@pawandco.com">contact@pawandco.com</a>
+            </p>
+
+            <p>
+                Phone:
+                <a href="tel:+21600000000">Call PAW & CO.</a>
+            </p>
+
+            <p><a href="#contact-introduction">Back to the top</a></p>
+
         </section>
 
     </main>
 
     <!-- Footer -->
     <footer class="footer">
+
         <div class="footer-content">
+
             <div class="footer-brand">
                 <h2>PAW & CO.</h2>
                 <p>A LITTLE MORE LOVE FOR EVERY PAW.</p>
-                <p>
-                    Because every pet deserves love,
-                    care and comfort.
-                </p>
+                <p>Because every pet deserves love, care and comfort.</p>
             </div>
 
             <div class="footer-links">
@@ -212,14 +312,28 @@
 
             <div class="footer-contact">
                 <h3>Get in Touch</h3>
-                <p>Follow us on Instagram: PAW & CO</p>
-                <p>Email: <a href="mailto:contact@pawandco.com">contact@pawandco.com</a></p>
+
+                <p>
+                    Follow us on Instagram:
+                    <a href="https://www.instagram.com"
+                       target="_blank" rel="noopener">PAW & CO.</a>
+                </p>
+
+                <p>
+                    Email:
+                    <a href="mailto:contact@pawandco.com">contact@pawandco.com</a>
+                </p>
+
+              
+
             </div>
+
         </div>
 
         <div class="footer-bottom">
             <p>© 2026 PAW & CO. All rights reserved.</p>
         </div>
+
     </footer>
 
 </body>
