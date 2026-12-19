@@ -239,3 +239,185 @@ form.addEventListener("reset", function () {
         document.getElementById("form-message").textContent = "";
     }, 0);
 });
+/* ===== SHOPPING CART PAGE ===== */
+
+// Clé utilisée dans localStorage
+const CART_KEY = "pawAndCoCart";
+const SHIPPING_FEE = 7.0;
+const FREE_SHIPPING_THRESHOLD = 100.0;
+
+// Récupérer le panier
+function getCart() {
+    const saved = localStorage.getItem(CART_KEY);
+    return saved ? JSON.parse(saved) : [];
+}
+
+// Sauvegarder le panier
+function saveCart(cart) {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateCartCount();
+}
+
+// Mettre à jour le compteur dans le header
+function updateCartCount() {
+    const cart = getCart();
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const countElements = document.querySelectorAll("#cart-count");
+    countElements.forEach((el) => {
+        el.textContent = totalItems;
+    });
+}
+
+// Ajouter un produit au panier
+function addToCart(product) {
+    const cart = getCart();
+    const existing = cart.find((item) => item.name === product.name);
+
+    if (existing) {
+        existing.quantity += 1;
+    } else {
+        cart.push({ ...product, quantity: 1 });
+    }
+
+    saveCart(cart);
+}
+
+// Modifier la quantité d'un produit
+function changeQuantity(index, delta) {
+    const cart = getCart();
+    if (!cart[index]) return;
+
+    cart[index].quantity += delta;
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    saveCart(cart);
+    renderCart();
+}
+
+// Supprimer un produit
+function removeItem(index) {
+    const cart = getCart();
+    cart.splice(index, 1);
+    saveCart(cart);
+    renderCart();
+}
+
+// Vider tout le panier
+function clearCart() {
+    localStorage.removeItem(CART_KEY);
+    updateCartCount();
+    renderCart();
+}
+
+// Afficher le contenu du panier sur cart.html
+function renderCart() {
+    const tbody = document.getElementById("cart-items-body");
+    const emptyBox = document.getElementById("empty-cart");
+    const cartContent = document.getElementById("cart-content");
+    const subtotalEl = document.getElementById("cart-subtotal");
+    const shippingEl = document.getElementById("cart-shipping");
+    const totalEl = document.getElementById("cart-total");
+    const msgEl = document.getElementById("free-shipping-msg");
+
+    if (!tbody || !emptyBox || !cartContent) return;
+
+    const cart = getCart();
+
+    if (cart.length === 0) {
+        emptyBox.style.display = "block";
+        cartContent.style.display = "none";
+        return;
+    }
+
+    emptyBox.style.display = "none";
+    cartContent.style.display = "grid";
+
+    tbody.innerHTML = "";
+    let subtotal = 0;
+
+    cart.forEach((item, index) => {
+        const lineTotal = item.price * item.quantity;
+        subtotal += lineTotal;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>
+                <div class="cart-product-info">
+                    <img src="${item.image}" alt="${item.name}">
+                    <strong>${item.name}</strong>
+                </div>
+            </td>
+            <td>${item.price.toFixed(2)} DT</td>
+            <td>
+                <div class="qty-control">
+                    <button type="button" class="qty-btn" onclick="changeQuantity(${index}, -1)">-</button>
+                    <span class="qty-value">${item.quantity}</span>
+                    <button type="button" class="qty-btn" onclick="changeQuantity(${index}, 1)">+</button>
+                </div>
+            </td>
+            <td><strong>${lineTotal.toFixed(2)} DT</strong></td>
+            <td>
+                <button type="button" class="btn-remove" onclick="removeItem(${index})">Remove</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+    const total = subtotal + shipping;
+
+    subtotalEl.textContent = `${subtotal.toFixed(2)} DT`;
+    shippingEl.textContent = shipping === 0 ? "Free" : `${shipping.toFixed(2)} DT`;
+    totalEl.textContent = `${total.toFixed(2)} DT`;
+
+    if (shipping === 0) {
+        msgEl.textContent = "🎉 Congratulations! You unlocked free shipping.";
+    } else {
+        const remaining = (FREE_SHIPPING_THRESHOLD - subtotal).toFixed(2);
+        msgEl.textContent = `Add ${remaining} DT more to get free shipping!`;
+    }
+}
+
+// Initialisation au chargement de la page
+document.addEventListener("DOMContentLoaded", () => {
+    updateCartCount();
+    renderCart();
+
+    // Connecter automatiquement tous les boutons "Add to Cart" dans shop.html
+    const addButtons = document.querySelectorAll(".add-to-cart-btn");
+    addButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const product = {
+                name: btn.dataset.name,
+                price: parseFloat(btn.dataset.price),
+                image: btn.dataset.image
+            };
+            addToCart(product);
+
+            const originalText = btn.textContent;
+            btn.textContent = "Added ✓";
+            setTimeout(() => {
+                btn.textContent = originalText;
+            }, 1000);
+        });
+    });
+
+    // Bouton "Clear Cart"
+    const clearBtn = document.getElementById("clear-cart-btn");
+    if (clearBtn) {
+        clearBtn.addEventListener("click", clearCart);
+    }
+
+    // Bouton "Proceed to Checkout"
+    const checkoutBtn = document.getElementById("checkout-btn");
+    const checkoutMsg = document.getElementById("checkout-message");
+    if (checkoutBtn && checkoutMsg) {
+        checkoutBtn.addEventListener("click", () => {
+            checkoutMsg.style.display = "block";
+            checkoutMsg.textContent = "Thank you for your order! Your PAW & CO. package is being prepared.";
+            clearCart();
+        });
+    }
+});
