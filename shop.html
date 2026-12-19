@@ -1,17 +1,17 @@
 
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PAW & CO. | Shop</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Header identique sur toutes les pages -->
     <header>
         <div class="logo">
             <h1>PAW & CO.</h1>
@@ -25,230 +25,267 @@
                 <li><a href="shop.html">Shop</a></li>
                 <li><a href="gallery.html">Gallery</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><a href="panier.html" class="cart-link">Panier (<span id="cart-count">0</span>)</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <!-- Shop Introduction -->
-        <section class="best-sellers">
+
+        <!-- Introduction -->
+        <section class="best-sellers" id="shop-introduction">
             <div class="section-heading">
                 <p class="section-subtitle">DISCOVER OUR COLLECTION</p>
                 <h2>Our Pet Shop</h2>
                 <p>Everything your furry friends need for a happy and healthy life.</p>
+
+                <p>
+                    <a href="#food">Food</a> |
+                    <a href="#care">Hygiene & Care</a> |
+                    <a href="#accessories">Accessories</a>
+                </p>
             </div>
         </section>
 
-        <!-- Encadré promotionnel (balise aside obligatoire) -->
+        <!-- Promotion -->
         <aside class="best-sellers">
-            <h4>Free Delivery Offer</h4>
-            <p>Enjoy <em>free shipping</em> on all orders over 100.00 DT across Tunisia!</p>
+            <h3>Free Delivery Offer</h3>
+            <p>
+                Enjoy <strong>free shipping</strong> on all orders over
+                <em>100.00 DT</em> across Tunisia!
+            </p>
         </aside>
 
-        <!-- Food Products -->
-        <section class="best-sellers">
+        <!-- Food -->
+        <section class="best-sellers" id="food">
+
             <div class="section-heading">
                 <p class="section-subtitle">HEALTHY AND DELICIOUS</p>
                 <h2>Food & Treats</h2>
             </div>
 
             <div class="product-container">
+
                 <article class="product-card">
-                    <img src="images/dog-food.jpg" alt="Dog food">
+                    <figure>
+                        <img src="images/dog-food.jpg" alt="Bag of complete dog croquettes">
+                        <figcaption>Food for dogs</figcaption>
+                    </figure>
+
                     <h3>Dog Croquettes 2kg</h3>
                     <p>Complete food for happy and healthy dogs.</p>
-                    <span>18.00 DT</span>
-                    <button type="button" class="add-to-cart-btn"
-        data-name="Dog Croquettes 2kg"
-        data-price="18.00"
-        data-image="images/dog-food.jpg">
-        Add to Cart
-    </button>
+                    <p><strong>18.00 DT</strong></p>
+                    <p><a href="contact.html">Order Now</a></p>
                 </article>
 
                 <article class="product-card">
-                    <img src="images/cat-food.jpg" alt="Cat food">
+                    <figure>
+                        <img src="images/cat-food.jpg" alt="Bag of nutritious cat croquettes">
+                        <figcaption>Food for cats</figcaption>
+                    </figure>
+
                     <h3>Cat Croquettes 2kg</h3>
                     <p>Delicious and nutritious food for cats.</p>
-                    <span>18.00 DT</span>
-                   <button type="button" class="add-to-cart-btn"
-        data-name="Dog Croquettes 2kg"
-        data-price="18.00"
-        data-image="images/dog-food.jpg">
-        Add to Cart
-    </button>
+                    <p><strong>18.00 DT</strong></p>
+                    <p><a href="contact.html">Order Now</a></p>
                 </article>
 
                 <article class="product-card">
-                    <img src="images/cat-treats.jpg" alt="Cat treats">
+                    <figure>
+                        <img src="images/cat-treats.jpg" alt="Cat treats in a package">
+                        <figcaption>Treats for cats</figcaption>
+                    </figure>
+
                     <h3>Cat Treats</h3>
                     <p>Delicious snacks to reward your lovely cats.</p>
-                    <span>12.00 DT</span>
-                    <button type="button" class="add-to-cart-btn"
-        data-name="Dog Croquettes 2kg"
-        data-price="18.00"
-        data-image="images/dog-food.jpg">
-        Add to Cart
-    </button>
+                    <p><strong>12.00 DT</strong></p>
+                    <p><a href="contact.html">Order Now</a></p>
                 </article>
 
                 <article class="product-card">
-                    <img src="images/dog-treats.jpg" alt="Dog treats">
+                    <figure>
+                        <img src="images/dog-treats.jpg" alt="Dog treats in a package">
+                        <figcaption>Treats for dogs</figcaption>
+                    </figure>
+
                     <h3>Dog Treats</h3>
                     <p>Tasty snacks to reward your lovely dogs.</p>
-                    <span>12.00 DT</span>
-                   <button type="button" class="add-to-cart-btn"
-        data-name="Dog Croquettes 2kg"
-        data-price="18.00"
-        data-image="images/dog-food.jpg">
-        Add to Cart
-    </button>
+                    <p><strong>12.00 DT</strong></p>
+                    <p><a href="contact.html">Order Now</a></p>
                 </article>
+
             </div>
         </section>
 
-        <!-- Hygiene Products -->
-        <section class="best-sellers">
+        <!-- Hygiene and Care -->
+        <section class="best-sellers" id="care">
+
             <div class="section-heading">
                 <p class="section-subtitle">CLEAN AND FRESH</p>
                 <h2>Hygiene & Care</h2>
             </div>
 
             <div class="product-container">
+
                 <article class="product-card">
-                    <img src="images/litter.jpg" alt="Cat litter">
+                    <figure>
+                        <img src="images/litter.jpg" alt="Bag of cat litter">
+                        <figcaption>Cat hygiene</figcaption>
+                    </figure>
+
                     <h3>Cat Litter 5kg</h3>
                     <p>High quality litter for a clean environment.</p>
-                    <span>22.00 DT</span>
-                    <button type="button" class="add-to-cart-btn"
-        data-name="Dog Croquettes 2kg"
-        data-price="18.00"
-        data-image="images/dog-food.jpg">
-        Add to Cart
-    </button>
+                    <p><strong>22.00 DT</strong></p>
+                    <p><a href="contact.html">Order Now</a></p>
                 </article>
 
                 <article class="product-card">
-                    <img src="images/brush.jpg" alt="Pet grooming brush">
+                    <figure>
+                        <img src="images/brush.jpg" alt="Brush for pet grooming">
+                        <figcaption>Grooming accessory</figcaption>
+                    </figure>
+
                     <h3>Pet Grooming Brush</h3>
                     <p>Keep your pet's fur soft and clean.</p>
-                    <span>15.00 DT</span>
-                    <button type="button" class="add-to-cart-btn"
-        data-name="Dog Croquettes 2kg"
-        data-price="18.00"
-        data-image="images/dog-food.jpg">
-        Add to Cart
-    </button>
+                    <p><strong>15.00 DT</strong></p>
+                    <p><a href="contact.html">Order Now</a></p>
                 </article>
+
             </div>
         </section>
 
         <!-- Accessories -->
-        <section class="best-sellers">
+        <section class="best-sellers" id="accessories">
+
             <div class="section-heading">
                 <p class="section-subtitle">STYLE AND COMFORT</p>
                 <h2>Pet Accessories</h2>
             </div>
 
             <div class="product-container">
+
                 <article class="product-card">
-                    <img src="images/collar.jpg" alt="Pink pet collar">
+                    <figure>
+                        <img src="images/collar.jpg" alt="Pink collar for a pet">
+                        <figcaption>Collar</figcaption>
+                    </figure>
+
                     <h3>Classic Pink Collar</h3>
                     <p>Comfortable and stylish collar for your pet.</p>
-                    <span>25.00 DT</span>
-                    <button type="button" class="add-to-cart-btn"
-        data-name="Dog Croquettes 2kg"
-        data-price="18.00"
-        data-image="images/dog-food.jpg">
-        Add to Cart
-    </button>
+                    <p><strong>25.00 DT</strong></p>
+                    <p><a href="contact.html">Order Now</a></p>
                 </article>
 
                 <article class="product-card">
-                    <img src="images/leash.jpg" alt="Pet leash">
+                    <figure>
+                        <img src="images/leash.jpg" alt="Adjustable leash for a pet">
+                        <figcaption>Leash</figcaption>
+                    </figure>
+
                     <h3>Adjustable Leash</h3>
                     <p>Perfect for safe and enjoyable walks.</p>
-                    <span>20.00 DT</span>
-                   <button type="button" class="add-to-cart-btn"
-        data-name="Dog Croquettes 2kg"
-        data-price="18.00"
-        data-image="images/dog-food.jpg">
-        Add to Cart
-    </button>
+                    <p><strong>20.00 DT</strong></p>
+                    <p><a href="contact.html">Order Now</a></p>
                 </article>
 
                 <article class="product-card">
-                    <img src="images/bowl.jpg" alt="Pet food bowl">
+                    <figure>
+                        <img src="images/bowl.jpg" alt="Double bowl for pet food and water">
+                        <figcaption>Food and water bowls</figcaption>
+                    </figure>
+
                     <h3>Double Food Bowl</h3>
                     <p>Practical bowls for food and water.</p>
-                    <span>28.00 DT</span>
-                    <button type="button" class="add-to-cart-btn"
-        data-name="Dog Croquettes 2kg"
-        data-price="18.00"
-        data-image="images/dog-food.jpg">
-        Add to Cart
-    </button>
+                    <p><strong>28.00 DT</strong></p>
+                    <p><a href="contact.html">Order Now</a></p>
                 </article>
 
                 <article class="product-card">
-                    <img src="images/toycat.jpg" alt="Pet toy for cats">
-                    <h3>Soft Play Toy for cats</h3>
+                    <figure>
+                        <img src="images/toycat.jpg" alt="Soft play toy for cats">
+                        <figcaption>Cat toy</figcaption>
+                    </figure>
+
+                    <h3>Soft Play Toy for Cats</h3>
                     <p>A fun toy for endless moments of play.</p>
-                    <span>10.00 DT</span>
-                    <button type="button" class="add-to-cart-btn"
-        data-name="Dog Croquettes 2kg"
-        data-price="18.00"
-        data-image="images/dog-food.jpg">
-        Add to Cart
-    </button>
+                    <p><strong>10.00 DT</strong></p>
+                    <p><a href="contact.html">Order Now</a></p>
                 </article>
 
                 <article class="product-card">
-                    <img src="images/toydog.jpg" alt="Pet toy for dogs">
-                    <h3>Soft Play Toy for dogs</h3>
+                    <figure>
+                        <img src="images/toydog.jpg" alt="Soft play toy for dogs">
+                        <figcaption>Dog toy</figcaption>
+                    </figure>
+
+                    <h3>Soft Play Toy for Dogs</h3>
                     <p>A fun toy for endless moments of play.</p>
-                    <span>8.00 DT</span>
-                  <button type="button" class="add-to-cart-btn"
-        data-name="Dog Croquettes 2kg"
-        data-price="18.00"
-        data-image="images/dog-food.jpg">
-        Add to Cart
-    </button>
+                    <p><strong>8.00 DT</strong></p>
+                    <p><a href="contact.html">Order Now</a></p>
                 </article>
 
                 <article class="product-card">
-                    <img src="images/bed.jpg" alt="Pet bed">
+                    <figure>
+                        <img src="images/bed.jpg" alt="Cozy bed for a pet">
+                        <figcaption>Pet comfort</figcaption>
+                    </figure>
+
                     <h3>Cozy Pet Bed</h3>
                     <p>A comfortable place for your pet to rest.</p>
-                    <span>65.00 DT</span>
-                   <button type="button" class="add-to-cart-btn"
-        data-name="Dog Croquettes 2kg"
-        data-price="18.00"
-        data-image="images/dog-food.jpg">
-        Add to Cart
-    </button>
+                    <p><strong>65.00 DT</strong></p>
+                    <p><a href="contact.html">Order Now</a></p>
                 </article>
 
                 <article class="product-card">
-                    <img src="images/cat-tree.jpg" alt="Cat scratching tree">
+                    <figure>
+                        <img src="images/cat-tree.jpg" alt="Cat scratching and climbing tree">
+                        <figcaption>Cat activity</figcaption>
+                    </figure>
+
                     <h3>Cat Scratching Post</h3>
                     <p>Perfect for playing and scratching.</p>
-                    <span>80.00 DT</span>
-                   <button type="button" class="add-to-cart-btn"
-        data-name="Dog Croquettes 2kg"
-        data-price="18.00"
-        data-image="images/dog-food.jpg">
-        Add to Cart
-    </button>
+                    <p><strong>80.00 DT</strong></p>
+                    <p><a href="contact.html">Order Now</a></p>
                 </article>
+
             </div>
         </section>
+
+        <!-- How to Order -->
+        <section class="best-sellers" id="order-information">
+
+            <div class="section-heading">
+                <p class="section-subtitle">A SIMPLE WAY TO ORDER</p>
+                <h2>How to Order</h2>
+            </div>
+
+            <ol>
+                <li>Choose the products your pet needs.</li>
+                <li>Click on <strong>Order Now</strong>.</li>
+                <li>Fill in the contact form and send your request.</li>
+            </ol>
+
+            <blockquote>
+                <p>Because every pet deserves love, care and comfort.</p>
+            </blockquote>
+
+            <p>
+                Need help choosing a product?
+                <a href="contact.html">Contact our team</a>
+                or email us at
+                <a href="mailto:contact@pawandco.com">contact@pawandco.com</a>.
+            </p>
+
+            <p><a href="#shop-introduction">Back to the top</a></p>
+
+        </section>
+
     </main>
 
-    <!-- Footer identique sur toutes les pages -->
+    <!-- Footer -->
     <footer class="footer">
+
         <div class="footer-content">
+
             <div class="footer-brand">
                 <h2>PAW & CO.</h2>
                 <p>A LITTLE MORE LOVE FOR EVERY PAW.</p>
@@ -266,15 +303,25 @@
 
             <div class="footer-contact">
                 <h3>Get in Touch</h3>
-                <p>Email: <a href="mailto:contact@pawandco.com">contact@pawandco.com</a></p>
-                <p>Follow us on <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram: PAW & CO</a></p>
+                <p>
+                    Email:
+                    <a href="mailto:contact@pawandco.com">contact@pawandco.com</a>
+                </p>
+                
+                <p>
+                    Follow us on
+                    <a href="https://www.instagram.com"
+                       target="_blank" rel="noopener">Instagram: PAW & CO</a>
+                </p>
             </div>
+
         </div>
 
         <div class="footer-bottom">
             <h5>PAW & CO. Pet Lifestyle</h5>
-            <h6>© 2026 PAW & CO. All rights reserved.</h6>
+            <h6><span>© 2026 PAW & CO.</span> All rights reserved.</h6>
         </div>
+
     </footer>
 
 </body>
