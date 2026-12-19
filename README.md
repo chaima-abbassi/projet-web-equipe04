@@ -1,16 +1,16 @@
-# Projet web – Equipe 41
+# Projet web – Equipe 04
 
 ## Thème
 **PAW & CO. – Pet Lifestyle Store** : Site vitrine et boutique en ligne dédiée aux accessoires, produits d'hygiène, alimentation et adoption pour chiens et chats.
 
 ## Lien du site en ligne
-https://chaima-abbassi.github.io/projet-web-equipe41/
+https://chaima-abbassi.github.io/projet-web-equipe04/
 
 ## Thème
 **PAW & CO. – Pet Lifestyle Store** : Site vitrine et boutique en ligne dédiée aux accessoires, produits d'hygiène, alimentation et adoption pour chiens et chats.
 
 ## Lien du site en ligne
-(https://chaima-abbassi.github.io/projet-web-equipe41/)
+(https://chaima-abbassi.github.io/projet-web-equipe04/)
 ## Membres de l'équipe
 
 | Nom et prénom | Pseudo GitHub | Rôle |
