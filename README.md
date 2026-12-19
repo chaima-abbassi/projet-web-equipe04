@@ -4,7 +4,7 @@
 **PAW & CO. – Pet Lifestyle Store** : Site vitrine et boutique en ligne dédiée aux accessoires, produits d'hygiène, alimentation et adoption pour chiens et chats.
 
 ## Lien du site en ligne
-# Projet web – Equipe 04
+https://chaima-abbassi.github.io/projet-web-equipe41/
 
 ## Thème
 **PAW & CO. – Pet Lifestyle Store** : Site vitrine et boutique en ligne dédiée aux accessoires, produits d'hygiène, alimentation et adoption pour chiens et chats.
