@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAW & CO. | Shopping Cart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" ></script>
+</head>
+
+<body>
+
+    <!-- Header identique sur toutes les pages -->
+    <header>
+        <div class="logo">
+            <h1>PAW & CO.</h1>
+            <p>A LITTLE MORE LOVE FOR EVERY PAW</p>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Cart Introduction -->
+        <section class="best-sellers">
+            <div class="section-heading">
+                <p class="section-subtitle">YOUR SELECTION</p>
+                <h2>Shopping Cart</h2>
+                <p>Review your items and enjoy free shipping on orders over 100.00 DT across Tunisia.</p>
+            </div>
+        </section>
+
+        <!-- Cart Content -->
+        <section class="cart-section">
+            <!-- Empty Cart Message -->
+            <div id="empty-cart" class="empty-cart-box">
+                <h3>Your cart is currently empty</h3>
+                <p>Looks like you haven't added any treats or accessories for your pet yet.</p>
+                <a href="shop.html" class="hero-button">Continue Shopping</a>
+            </div>
+
+            <!-- Cart Items & Summary Grid -->
+            <div id="cart-content" class="cart-layout" style="display: none;">
+                <div class="cart-table-container">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Unit Price</th>
+                                <th>Quantity</th>
+                                <th>Subtotal</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-items-body">
+                            <!-- Rempli dynamiquement par js/cart.js -->
+                        </tbody>
+                    </table>
+
+                    <div class="cart-actions">
+                        <a href="shop.html" class="btn-secondary">← Continue Shopping</a>
+                        <button type="button" id="clear-cart-btn" class="btn-danger">Clear Cart</button>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <aside class="cart-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">0.00 DT</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping (Tunisia)</span>
+                        <span id="cart-shipping">7.00 DT</span>
+                    </div>
+                    <p id="free-shipping-msg" class="shipping-note"></p>
+                    <hr>
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span id="cart-total">0.00 DT</span>
+                    </div>
+                    <button type="button" id="checkout-btn" class="btn-checkout">Proceed to Checkout</button>
+                </aside>
+            </div>
+
+            <!-- Confirmation Message -->
+            <div id="checkout-message" class="checkout-success" style="display: none;"></div>
+        </section>
+    </main>
+
+    <!-- Footer identique sur toutes les pages -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>PAW & CO.</h2>
+                <p>A LITTLE MORE LOVE FOR EVERY PAW.</p>
+                <p>Because every pet deserves love, care and comfort.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="shop.html">Shop</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="cart.html">Cart</a>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Get in Touch</h3>
+                <p>Email: <a href="mailto:contact@pawandco.com">contact@pawandco.com</a></p>
+                <p>Follow us on <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram: PAW & CO</a></p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <h5>PAW & CO. Pet Lifestyle</h5>
+            <h6>© 2026 PAW & CO. All rights reserved.</h6>
+        </div>
+    </footer>
+
+</body>
+</html>
