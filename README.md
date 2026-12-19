@@ -1,4 +1,4 @@
-# Projet web – Equipe 04
+# Projet web – Equipe 41
 
 ## Thème
 **PAW & CO. – Pet Lifestyle Store** : Site vitrine et boutique en ligne dédiée aux accessoires, produits d'hygiène, alimentation et adoption pour chiens et chats.
