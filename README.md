@@ -13,7 +13,7 @@ https://chaima-abbassi.github.io/projet-web-equipe04/
 | Abbassi Chaima | chaima-abb | Chef de projet & Développeur Full-Stack (HTML/CSS/JS) |
 | Mansouri Balsem | balsem362 | Designer CSS & Développeur Front-End (HTML/CSS/JS) |
 | Issaoui Islem | — | Intégrateur HTML/CSS & Développeur JS |
-| Mathouthi Yassmine | — | Intégrateur HTML/CSS & Développeur JS |
+| Mathlouthi Yassmine | — | Intégrateur HTML/CSS & Développeur JS |
 
 ## Répartition des tâches
 * **Abbassi Chaima (`chaima-abb`)** :
@@ -28,7 +28,7 @@ https://chaima-abbassi.github.io/projet-web-equipe04/
   * **HTML :** Réalisation des sections Hero et Our Story de la page `about.html`.
   * **CSS :** Mise en forme Flexbox et responsive de la première partie de `about.html`.
   * **JavaScript :** Fonctions `verifierDate()` et `verifierGenre()`.
-* **Mathouthi Yassmine** :
+* ** Mathlouthi Yassmine** :
   * **HTML :** Réalisation des sections Our Mission, What We Offer et Our Promise de la page `about.html`.
   * **CSS :** Mise en page CSS Grid de la section Offres (`.offer-container`) et de la bannière Promise.
   * **JavaScript :** Fonctions `verifierInterets()`, `verifierMessage()` et `supprimerLigne()`.
