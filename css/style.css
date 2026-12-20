@@ -332,17 +332,134 @@ nav a:hover {
     font-weight: bold;
 }
 
-/* Liens Order Now dans Shop */
+/*. Harmoniser les boutons "Add to Cart" avec la charte du site */
 .add-to-cart-btn {
-    color: var(--couleur-principale);
-    font-weight: bold;
-    text-decoration: none;
+    width: 100%;
+    background-color: var(--couleur-principale);
+    color: var(--couleur-fond);
+    border: none;
+    padding: 12px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: var(--police-texte);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 12px;
+    transition: all 0.3s ease;
 }
 
 .add-to-cart-btn:hover {
-    color: var(--couleur-accent);
+    background-color: var(--couleur-accent);
+    color: #fff;
+    transform: translateY(-2px);
+}
+/* 2. Mise en forme des cartes produits dans shop.html (figure/figcaption) */
+.product-card figure {
+    margin: 0 0 12px 0;
 }
 
+.product-card figcaption {
+    font-size: 0.72rem;
+    color: var(--couleur-accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+/* 3. Harmoniser le badge du panier dans le header */
+.cart-link {
+    background-color: var(--couleur-secondaire);
+    color: var(--couleur-principale) !important;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.cart-link:hover {
+    background-color: var(--couleur-fond);
+    color: var(--couleur-principale) !important;
+}
+
+/* 4. Harmoniser la page Panier avec la palette PAW & CO. */
+.empty-cart-box,
+.cart-summary {
+    background-color: var(--couleur-fond-clair);
+    border: 1px solid #E5D8CE;
+}
+
+.cart-table th {
+    background-color: var(--couleur-secondaire);
+    color: var(--couleur-principale);
+}
+
+.qty-btn {
+    background-color: #F8F1E8;
+    color: var(--couleur-principale);
+}
+
+.qty-btn:hover {
+    background-color: var(--couleur-secondaire);
+}
+
+.btn-checkout {
+    background-color: var(--couleur-principale);
+    color: var(--couleur-fond);
+    border-radius: 25px;
+    font-family: var(--police-texte);
+    transition: all 0.3s ease;
+}
+
+.btn-checkout:hover {
+    background-color: var(--couleur-accent);
+    transform: translateY(-2px);
+}
+
+/* 5. Centrer et styliser la vidéo dans gallery.html */
+.video-frame {
+    display: block;
+    margin: 25px auto 0 auto;
+    box-shadow: 0 10px 25px rgba(38, 61, 50, 0.12);
+}
+
+/* 6. Style du bouton "Delete" dans le tableau de contact.html */
+#tableResultats button {
+    background-color: var(--couleur-accent);
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 15px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#tableResultats button:hover {
+    background-color: #a1666d;
+}
+
+/* 7. Responsive du tableau panier sur petits mobiles */
+@media screen and (max-width: 600px) {
+    .cart-product-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .cart-table th,
+    .cart-table td {
+        padding: 10px 8px;
+        font-size: 0.85rem;
+    }
+
+    .cart-actions {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+}
 
 /* =========================================
 6. PAGE ABOUT
