@@ -1,6 +1,7 @@
-
 const form = document.getElementById("formContact");
-form.addEventListener("submit", validerFormulaire);
+if (form) {
+    form.addEventListener("submit", validerFormulaire);
+}
 
 // Afficher un message d'erreur sous un champ
 function afficherErreur(id, message) {
@@ -221,24 +222,26 @@ function supprimerLigne(bouton) {
 }
 
 // Événement Reset (bouton Clear Form)
-form.addEventListener("reset", function () {
-    setTimeout(function () {
-        const erreurs = [
-            "erreurNom", "erreurPrenom", "erreurEmail", "erreurTelephone",
-            "erreurDate", "erreurGenre", "erreurInterets", "erreurMessage"
-        ];
-        for (let i = 0; i < erreurs.length; i++) {
-            afficherErreur(erreurs[i], "");
-        }
+if (form) {
+    form.addEventListener("reset", function () {
+        setTimeout(function () {
+            const erreurs = [
+                "erreurNom", "erreurPrenom", "erreurEmail", "erreurTelephone",
+                "erreurDate", "erreurGenre", "erreurInterets", "erreurMessage"
+            ];
+            for (let i = 0; i < erreurs.length; i++) {
+                afficherErreur(erreurs[i], "");
+            }
 
-        const champs = ["nom", "prenom", "email", "telephone", "date", "pet", "message"];
-        for (let i = 0; i < champs.length; i++) {
-            document.getElementById(champs[i]).style.border = "";
-        }
+            const champs = ["nom", "prenom", "email", "telephone", "date", "pet", "message"];
+            for (let i = 0; i < champs.length; i++) {
+                document.getElementById(champs[i]).style.border = "";
+            }
 
-        document.getElementById("form-message").textContent = "";
-    }, 0);
-});
+            document.getElementById("form-message").textContent = "";
+        }, 0);
+    });
+}
 /* ===== SHOPPING CART PAGE ===== */
 
 // Clé utilisée dans localStorage
