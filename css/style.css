@@ -333,13 +333,13 @@ nav a:hover {
 }
 
 /* Liens Order Now dans Shop */
-.product-card a {
+.add-to-cart-btn {
     color: var(--couleur-principale);
     font-weight: bold;
     text-decoration: none;
 }
 
-.product-card a:hover {
+.add-to-cart-btn:hover {
     color: var(--couleur-accent);
 }
 
