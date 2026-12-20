@@ -1846,72 +1846,385 @@ aside.best-sellers strong {
 }
 
 /* =========================================
-16. RESPONSIVE - SHOP ET CONTACT
+   PAGE PANIER (panier.html) - DESKTOP & MOBILE
 ========================================= */
 
-@media screen and (max-width: 768px) {
+.cart-section {
+    max-width: 1200px;
+    margin: 0 auto 70px auto;
+    padding: 0 5%;
+}
 
-    #shop-introduction .section-heading h2,
-    #contact-introduction .section-heading h2 {
-        font-size: 2.1rem;
+/* Grille principale : Tableau à gauche, Résumé à droite */
+.cart-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* Boîte "Panier vide" */
+.empty-cart-box {
+    text-align: center;
+    padding: 60px 25px;
+    background-color: var(--couleur-fond-clair);
+    border-radius: 20px;
+    border: 1px solid #E5D8CE;
+    box-shadow: 0 8px 25px rgba(38, 61, 50, 0.06);
+}
+
+.empty-cart-box h3 {
+    font-family: var(--police-titre);
+    color: var(--couleur-principale);
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+}
+
+.empty-cart-box p {
+    color: #657267;
+    margin-bottom: 25px;
+}
+
+/* Tableau du panier (Desktop) */
+.cart-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--couleur-fond-clair);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(38, 61, 50, 0.06);
+}
+
+.cart-table th,
+.cart-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #EFE5DA;
+    vertical-align: middle;
+}
+
+.cart-table th {
+    background-color: var(--couleur-secondaire);
+    color: var(--couleur-principale);
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cart-product-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cart-product-info img {
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.cart-product-info strong {
+    color: var(--couleur-principale);
+    font-size: 0.95rem;
+}
+
+/* Contrôle de quantité (- / +) */
+.qty-control {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #E5D8CE;
+    border-radius: 25px;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.qty-btn {
+    background-color: #F8F1E8;
+    color: var(--couleur-principale);
+    border: none;
+    padding: 7px 13px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background-color 0.2s ease;
+}
+
+.qty-btn:hover {
+    background-color: var(--couleur-secondaire);
+}
+
+.qty-value {
+    padding: 0 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    min-width: 30px;
+    text-align: center;
+}
+
+/* Bouton Supprimer une ligne */
+.btn-remove {
+    background: none;
+    border: 1px solid #E5D8CE;
+    color: #c0392b;
+    padding: 6px 12px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.82rem;
+    transition: all 0.2s ease;
+}
+
+.btn-remove:hover {
+    background-color: #c0392b;
+    color: #fff;
+    border-color: #c0392b;
+}
+
+/* Actions sous le tableau */
+.cart-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-secondary {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--couleur-principale);
+    background-color: var(--couleur-fond-clair);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 11px 22px;
+    border: 1px solid var(--couleur-principale);
+    border-radius: 25px;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: var(--couleur-principale);
+    color: var(--couleur-fond);
+}
+
+.btn-danger {
+    background-color: #c0392b;
+    color: #fff;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+}
+
+.btn-danger:hover {
+    background-color: #962d22;
+}
+
+/* Résumé de commande (Order Summary) */
+.cart-summary {
+    background-color: var(--couleur-fond-clair);
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid #E5D8CE;
+    box-shadow: 0 6px 20px rgba(38, 61, 50, 0.06);
+}
+
+.cart-summary h3 {
+    font-family: var(--police-titre);
+    color: var(--couleur-principale);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 0.98rem;
+}
+
+.summary-total {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--couleur-principale);
+    margin-top: 12px;
+}
+
+.shipping-note {
+    font-size: 0.85rem;
+    color: #2e7d32;
+    background-color: #eef7ef;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-weight: 600;
+}
+
+.cart-summary hr {
+    border: none;
+    border-top: 1px solid #E5D8CE;
+    margin: 15px 0;
+}
+
+.btn-checkout {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background-color: var(--couleur-principale);
+    color: var(--couleur-fond);
+    border: none;
+    border-radius: 25px;
+    font-family: var(--police-texte);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-checkout:hover {
+    background-color: var(--couleur-accent);
+    transform: translateY(-2px);
+}
+
+/* Message de confirmation */
+.checkout-success {
+    margin-top: 25px;
+    padding: 22px;
+    background-color: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    color: #2e7d32;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* =========================================
+   RESPONSIVE PANIER - TABLETTES (<= 900px)
+========================================= */
+@media screen and (max-width: 900px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
     }
 
-    #food,
-    #care,
-    #accessories {
-        padding: 50px 20px;
-    }
-
-    #order-information {
-        padding: 50px 7%;
-    }
-
-    #results-section {
-        padding: 45px 4%;
-    }
-
-    #tableResultats {
-        min-width: 850px;
+    .cart-summary {
+        position: static;
     }
 }
 
-@media screen and (max-width: 480px) {
-
-    #shop-introduction,
-    #contact-introduction {
-        padding: 55px 18px;
+/* =========================================
+   RESPONSIVE PANIER - MOBILES (<= 650px)
+   Transforme le tableau en cartes lisibles
+========================================= */
+@media screen and (max-width: 650px) {
+    .cart-section {
+        padding: 0 15px;
+        margin-bottom: 50px;
     }
 
-    #shop-introduction .section-heading h2,
-    #contact-introduction .section-heading h2 {
-        font-size: 1.8rem;
+    .cart-table thead {
+        display: none; /* Cache l'en-tête sur téléphone */
     }
 
-    #food .section-heading h2,
-    #care .section-heading h2,
-    #accessories .section-heading h2 {
-        font-size: 1.8rem;
+    .cart-table,
+    .cart-table tbody,
+    .cart-table tr,
+    .cart-table td {
+        display: block;
+        width: 100%;
     }
 
-    .product-card {
-        max-width: 100%;
+    .cart-table {
+        background: transparent;
+        box-shadow: none;
     }
 
-    #order-information blockquote {
-        font-size: 1rem;
+    .cart-table tr {
+        background-color: var(--couleur-fond-clair);
+        border: 1px solid #E5D8CE;
+        border-radius: 16px;
         padding: 15px;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 12px rgba(38, 61, 50, 0.05);
     }
 
-    #contact-details {
-        padding: 45px 20px;
+    .cart-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #F0E6DC;
+        text-align: right;
     }
 
-    #results-section .section-heading h2 {
-        font-size: 1.7rem;
+    .cart-table td:last-child {
+        border-bottom: none;
+        justify-content: center;
+        padding-top: 12px;
+    }
+
+    /* La première cellule (image + nom) prend toute la largeur */
+    .cart-table td:first-child {
+        display: block;
+        text-align: left;
+        padding-top: 0;
+    }
+
+    /* Ajoute automatiquement les libellés sur mobile */
+    .cart-table td:nth-child(2)::before {
+        content: "Price";
+        font-weight: 700;
+        color: var(--couleur-principale);
+        font-size: 0.88rem;
+    }
+
+    .cart-table td:nth-child(3)::before {
+        content: "Quantity";
+        font-weight: 700;
+        color: var(--couleur-principale);
+        font-size: 0.88rem;
+    }
+
+    .cart-table td:nth-child(4)::before {
+        content: "Subtotal";
+        font-weight: 700;
+        color: var(--couleur-principale);
+        font-size: 0.88rem;
+    }
+
+    .cart-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-secondary,
+    .btn-danger {
+        width: 100%;
+        text-align: center;
+    }
+
+    .cart-summary {
+        padding: 20px;
+    }
+
+    .empty-cart-box {
+        padding: 40px 18px;
+    }
+
+    .empty-cart-box h3 {
+        font-size: 1.45rem;
     }
 }
-
-
-
-
-
