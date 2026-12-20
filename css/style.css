@@ -1369,7 +1369,13 @@ nav a:hover {
         padding: 22px 15px;
     }
 }
-
+.video-frame {
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 15px;
+}
 
 /* =========================================
 14. SHOP PAGE - AMELIORATIONS
@@ -1787,13 +1793,7 @@ aside.best-sellers strong {
         font-size: 1.7rem;
     }
 }
-.video-frame {
-    width: 100%;
-    max-width: 800px;
-    aspect-ratio: 16 / 9;
-    border: none;
-    border-radius: 15px;
-}
+
 
 
 
